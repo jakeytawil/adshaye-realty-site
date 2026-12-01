@@ -8,7 +8,7 @@ Static site for adshayerealty.com. No WordPress, no database, no logins on the s
 - Build: `node build.mjs` → `dist/` (no dependencies, any Node 18+)
 - Preview locally: `node serve.mjs` → http://localhost:8080
 
-How to update listings: see `CLAUDE.md`.
+How to update listings: see `CLAUDE.md`. Steven sends changes through the listing form: https://docs.google.com/forms/d/e/1FAIpQLSeVDPob2hGYJsrnV8aXQbJ83GmVSJqRIxHhKuBYv6vWZKX2Cw/viewform (answers land in the form's Responses tab; paste them to Claude in a session with this repo).
 
 ## Tests
 
