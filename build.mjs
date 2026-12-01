@@ -162,10 +162,13 @@ function banner(title, image) {
 </section>`;
 }
 
+// BASE_PATH lets the site live in a sub-folder (e.g. GitHub Pages' /adshaye-realty-site); empty on a real domain.
+const base = (process.env.BASE_PATH || "").replace(/\/$/, "");
+
 function write(rel, html) {
   const file = path.join(out, rel, "index.html");
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, html);
+  fs.writeFileSync(file, base ? html.replace(/(href="|src="|url\(')\/(?!\/)/g, `$1${base}/`) : html);
 }
 
 function copyDir(src, dest) {
