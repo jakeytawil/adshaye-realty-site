@@ -10,13 +10,16 @@ Static site for adshayerealty.com. No WordPress, no database, no logins on the s
 
 How to update listings: see `CLAUDE.md`.
 
-## Hosting (Cloudflare Pages, free)
+## Tests
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick this repo.
-2. Build command: `node build.mjs` · Output directory: `dist`.
-3. Custom domains → add `adshayerealty.com` and `www.adshayerealty.com`, then point the domain's DNS at Cloudflare as it instructs.
+- `npm run test:build` — fast, no install. Builds the site from sample data (and checks the real data) for broken links, bad data, listings on the wrong page, unescaped text, "undefined"/"NaN" on pages, and the GitHub Pages sub-folder.
+- `npm install && npm test` — everything, plus a real browser (Playwright) at desktop, laptop, tablet, phone and small-phone sizes: missing files, JS errors, sideways scrolling, broken images, menu, photo viewer, call bar, 404 page, tap-target and text sizes.
 
-Every push to `main` republishes the site in about a minute. If a build fails, the previous version stays live.
+GitHub runs the full suite on every push (`.github/workflows/tests.yml`), and the build tests run before every publish.
+
+## Hosting (GitHub Pages)
+
+`.github/workflows/pages.yml` checks, builds and publishes on every push to `main`. If a check fails, the previous version stays live. Repo Settings → Pages → Source must be "GitHub Actions". For the custom domain: Settings → Pages → Custom domain → `adshayerealty.com`, then point the domain's DNS at GitHub as it instructs.
 
 ## Still needed
 

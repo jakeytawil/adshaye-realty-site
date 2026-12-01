@@ -51,6 +51,9 @@ Keep the seller's wording in descriptions; fix only obvious typos.
 ## Before pushing
 
 1. Run `node build.mjs`. It checks the data (valid types, unique slugs, every photo file exists) and fails with a clear message if anything is wrong. Fix it until it passes.
-2. Commit with a message like `Add listing: 123 5th Ave` and push to `main`.
+2. Run `npm run test:build` (no install needed). It also catches things like a rent typed as a sale price. Fix the data until it passes — never edit or skip a test to make it pass.
+3. Commit with a message like `Add listing: 123 5th Ave` and push to `main`.
 
-If the build fails on the hosting side, the old site stays online, so nothing breaks for visitors.
+The same checks run on GitHub before publishing. If they fail, the old site stays online, so nothing breaks for visitors.
+
+If you change the design (`build.mjs`, `assets/`), run the full suite with `npm install && npm test`; it opens every page in a real browser at desktop and phone sizes.

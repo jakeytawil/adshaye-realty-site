@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check the site before publishing
+        run: node --test test/build.test.mjs
       - id: pages
         uses: actions/configure-pages@v5
       - run: node build.mjs
