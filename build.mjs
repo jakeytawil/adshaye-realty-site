@@ -149,6 +149,7 @@ ${hero || ""}
   </div>
   <div class="container copyright">© ${new Date().getFullYear()} ${esc(site.name)}</div>
 </footer>
+<div class="mobile-cta"><a href="tel:${tel}">Call ${esc(site.phone)}</a><a href="mailto:${esc(site.email)}">Email us</a></div>
 <script src="/assets/site.js"></script>
 </body>
 </html>`;
@@ -245,7 +246,8 @@ function build() {
     active: "/",
     hero: banner(""),
     body: `${featured.length ? `<section class="band band-soft"><div class="container"><h2 class="band-title">Featured Properties</h2>${grid(featured, "")}</div></section>` : ""}
-<section class="band"><div class="container"><h2 class="band-title">Our Most Recent Properties</h2>${grid(active, "No properties listed right now. Call us to hear about upcoming listings.")}</div></section>
+<section class="band"><div class="container"><h2 class="band-title">Our Most Recent Properties</h2>${grid(active.slice(0, 6), "No properties listed right now. Call us to hear about upcoming listings.")}
+${active.length ? `<div class="see-all"><a class="btn" href="/rent/">See all rentals</a><a class="btn" href="/buy/">See all for sale</a></div>` : ""}</div></section>
 <section class="sell"${has("images/banner2.jpg") ? ` style="background-image:url('/images/banner2.jpg')"` : ""}><div class="container sell-inner">
   <h2>Sell Your Property</h2>
   <p>${esc(site.about)}</p>

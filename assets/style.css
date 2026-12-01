@@ -136,7 +136,7 @@ h1, h2, h3, h4 { color: var(--dark); font-weight: 400; line-height: 1.25; margin
 .features { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 20px; }
 .features li::before { content: "✓"; color: var(--green); margin-right: 8px; }
 .attachments { list-style: none; padding: 0; }
-.map { width: 100%; height: 360px; border: 0; display: block; }
+.map { width: 100%; height: 360px; border: 0; display: block; background: var(--soft); }
 .map.wide { height: 420px; }
 .listing-side .card { margin-bottom: 24px; }
 .side-title { font-size: 20px; margin: 32px 0 16px; }
@@ -170,6 +170,30 @@ address { font-style: normal; font-size: 17px; }
 .footer-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
 .footer-inner .logo img { max-height: 60px; margin-bottom: 12px; }
 .copyright { border-top: 1px solid rgba(255,255,255,.12); margin-top: 30px; padding: 18px 16px; font-size: 13px; color: #9aa2aa; }
+
+.see-all { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+/* Mobile */
+.mobile-cta { display: none; }
+@media (max-width: 700px) {
+  .band { padding: 40px 0; }
+  .band-title { font-size: 26px; margin-bottom: 24px; }
+  .grid { gap: 20px; }
+  .card-img { aspect-ratio: 4 / 3; }
+  .map, .map.wide { height: 260px; }
+  .listing-layout { padding-top: 20px; gap: 24px; }
+  .listing-head h1 { font-size: 24px; }
+  .price.big { font-size: 24px; }
+  .sell-inner { padding: 50px 16px; }
+  .sell h2 { font-size: 26px; }
+  .contact-form .btn { justify-self: stretch; }
+  .see-all .btn { flex: 1 1 100%; text-align: center; }
+  .mobile-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; box-shadow: 0 -2px 10px rgba(0,0,0,.15); }
+  .mobile-cta a { flex: 1; text-align: center; padding: 15px 8px; color: var(--white); background: var(--green); font-size: 16px; }
+  .mobile-cta a + a { background: var(--navy); }
+  body { padding-bottom: 52px; }
+  .listing-side .contact-box { display: none; }
+}
 
 /* Lightbox */
 .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: flex; align-items: center; justify-content: center; z-index: 100; }
